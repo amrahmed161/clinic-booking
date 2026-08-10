@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\AppointmentController;
-//use Illuminate\Http\Request;
+use App\Http\Controllers\Api\DoctorController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->group(function(){
+        Route::get('/doctors/{doctor}/available-slots', [DoctorController::class, 'availableSlots']);
+
     Route::post('/appointments',[AppointmentController::class,'store']);
 });
