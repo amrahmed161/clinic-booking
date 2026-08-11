@@ -8,4 +8,5 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::get('/doctors/{doctor}/available-slots', [DoctorController::class, 'availableSlots']);
 
     Route::post('/appointments',[AppointmentController::class,'store']);
+    Route::delete('/appointments/{appointment}', [AppointmentController::class, 'destroy']);
 });

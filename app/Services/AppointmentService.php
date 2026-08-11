@@ -23,4 +23,18 @@ class AppointmentService{
         $availability->updated(['is_booked'=>true]);
         return $appointment;
       }
+      public function cancelAppointment(Appointment $appointment, int $userId): Appointment{
+    if ($appointment->patient_id !== $userId) {
+        throw new \Illuminate\Auth\Access\AuthorizationException('You are not authorized to cancel this appointment.');
+    }
+
+    if ($appointment->status === 'cancelled') {
+        throw new AppointmentConflictException('This appointment is already cancelled.');
+    }
+
+    $appointment->update(['status' => 'cancelled']);
+    $appointment->availability->update(['is_booked' => false]);
+
+    return $appointment;
+}
 }

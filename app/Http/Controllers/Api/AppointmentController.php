@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Exceptions\AppointmentConflictException;
 use App\Http\Controllers\Controller;
+use App\Models\Appointment;
 use App\Services\AppointmentService;
 use Illuminate\Http\Request;
 
@@ -32,4 +33,20 @@ class AppointmentController extends Controller
             ],409);
         }
     }
+    public function destroy(Appointment $appointment)
+{
+    try {
+        $this->appointmentService->cancelAppointment($appointment, auth()->id());
+
+        return response()->json([
+            'message' => 'Appointment cancelled successfully.',
+        ]);
+
+    } catch (\Illuminate\Auth\Access\AuthorizationException $e) {
+        return response()->json(['message' => $e->getMessage()], 403);
+
+    } catch (AppointmentConflictException $e) {
+        return response()->json(['message' => $e->getMessage()], 409);
+    }
+}
 }
