@@ -14,4 +14,19 @@ class DoctorController extends Controller
             'data'=>$slots
         ]);
     }
+    public function myAppointments(Request $request)
+    {
+        $doctor = Doctor::where('user_id',$request->user()->id)->first();
+        if(!$doctor){
+            return response()->json([
+                'message'=>'You are not registered as a doctor.'
+            ],403);
+        }
+        $appointments = $doctor->appointments()
+        ->with(['patient:id,name,email','availability'])
+        ->orderBy('created_at','desc')
+        ->get();
+        return response()->json(['data'=>$appointments]);
+
+    }
 }
