@@ -16,7 +16,7 @@ class CancelAppointmentTest extends TestCase
         {
             $doctorUser = User::factory()->create(['role' => 'doctor']);
             $doctor = Doctor::factory()->create(['user_id' => $doctorUser->id]);
-                    $availability = Availability::factory()->create([
+            $availability = Availability::factory()->create([
             'doctor_id' => $doctor->id,
             'is_booked' => true,
         ]);

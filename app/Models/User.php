@@ -46,4 +46,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function appointments(): \Illuminate\Database\Eloquent\Relations\HasMany
+{
+    return $this->hasMany(Appointment::class, 'patient_id');
+}
 }

@@ -49,4 +49,16 @@ class AppointmentController extends Controller
         return response()->json(['message' => $e->getMessage()], 409);
     }
 }
+public function myAppointments(Request $request)
+{
+    $appointments = $request->user()
+        ->appointments()
+        ->with(['doctor.user:id,name', 'availability'])
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+    return response()->json([
+        'data' => $appointments,
+    ]);
+}
 }
